@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Ordering System</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+        form {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        #logoutButton{
+          margin-left: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Restaurant Ordering System</h1>
+
+    <form id="table-order-form">
+        <h2>Order Table</h2>
+        <label for="table-number">Table Number:</label>
+        <input type="number" id="table-number" name="table-number" min="1" required>
+
+        <label for="customer-name">Customer Name:</label>
+        <input type="text" id="customer-name" name="customer-name" required>
+
+        <button type="button" onclick="orderTable()">Order Table</button>
+    </form>
+
+    <form id="place-order-form">
+        <h2>Place Order</h2>
+        <label for="menu-item">Menu Item:</label>
+        <select id="menu-item" name="menu-item">
+            <option value="tibs">tibs</option>
+            <option value="shuro">shuro</option>
+            <option value="beyeayinet">beyeayinet</option>
+            <option value="pasta">Pasta</option>
+            </select>
+
+        <label for="item-quantity">Quantity:</label>
+        <input type="number" id="item-quantity" name="item-quantity" min="1" required>
+
+        <button type="button" onclick="addItem()">Add Item</button>
+
+        <h3>Order Summary:</h3>
+        <table id="order-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <button type="button" onclick="placeOrder()">Place Order</button>
+    </form>
+<div id="logoutButton" style="display: block;">
+    <button onclick="logout()">Logout</button>
+</div>
+    <script>
+        let currentTable = null;
+        let orderItems = [];
+
+        function orderTable() {
+            const tableNumber = document.getElementById("table-number").value;
+            const customerName = document.getElementById("customer-name").value;
+
+            if (tableNumber && customerName) {
+                currentTable = { number: tableNumber, customer: customerName };
+                alert(`Table no{tableNumber} ordered for birr{customerName}.`);
+                document.getElementById("table-order-form").reset(); //reset form
+            } else {
+                alert("Please enter table number and customer name.");
+            }
+        }
+
+        function addItem() {
+            const menuItem = document.getElementById("menu-item").value;
+            const quantity = parseInt(document.getElementById("item-quantity").value);
+
+            if (menuItem && !isNaN(quantity)) {
+                orderItems.push({ item: menuItem, quantity });
+                updateOrderSummary();
+
+                document.getElementById("item-quantity").value = ""; // Clear quantity input
+            } else {
+                alert("Please select a menu item and enter the quantity.");
+            }
+        }
+
+        function updateOrderSummary() {
+            const tableBody = document.querySelector("#order-table tbody");
+            tableBody.innerHTML = ""; // Clear existing rows
+
+            orderItems.forEach(item => {
+                const row = tableBody.insertRow();
+                const itemCell = row.insertCell();
+                const quantityCell = row.insertCell();
+
+                itemCell.textContent = item.item;
+                quantityCell.textContent = item.quantity;
+            });
+        }
+
+        function placeOrder() {
+            if (!currentTable) {
+                alert("Please order a table first.");
+                return;
+            }
+
+            if (orderItems.length === 0) {
+                alert("No items in the order.");
+                return;
+            }
+            alert("Order placed successfully!");
+            console.log("Table:", currentTable);
+            console.log("Order Items:", orderItems);
+
+            orderItems = [];
+            updateOrderSummary();
+            currentTable = null;
+            document.getElementById("place-order-form").reset();
+
+        }
+        function logout() {
+        const isConfirmed = confirm("Are you sure you want to log out?");
+        if (isConfirmed) {
+                window.location.href = "cafe 11.html";
+            
+        } else { window.location.href = "cash.html";}
+}
+    </script>
+
+</body>
+</html>

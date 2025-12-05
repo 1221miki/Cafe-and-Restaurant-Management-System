@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task & Employee Management</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+        form {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="number"], input[type="date"], textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        #logoutButton{
+         margin-left: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Daily Task & Employee Management</h1>
+
+    <form id="add-task-form">
+        <h2>Add Task</h2>
+        <label for="task-description">Description:</label>
+        <textarea id="task-description" name="task-description" required></textarea>
+
+        <label for="task-due-date">Due Date:</label>
+        <input type="date" id="task-due-date" name="task-due-date" required>
+
+        <label for="task-priority">Priority:</label>
+        <select id="task-priority" name="task-priority">
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+
+        <label for="task-assigned-to">Assigned To:</label>
+        <select id="task-assigned-to" name="task-assigned-to">
+          </select>
+
+        <button type="button" onclick="addTask()">Add Task</button>
+    </form>
+
+    <form id="view-tasks-form">
+        <h2>View Tasks</h2>
+        <button type="button" onclick="viewTasks()">View Tasks</button>
+
+        <h3>Task List:</h3>
+        <table id="tasks-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Assigned To</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </form>
+
+    <form id="add-employee-form">
+        <h2>Add Employee</h2>
+        <label for="employee-name">Name:</label>
+        <input type="text" id="employee-name" name="employee-name" required>
+
+        <label for="employee-role">Role:</label>
+        <input type="text" id="employee-role" name="employee-role" required>
+
+        <button type="button" onclick="addEmployee()">Add Employee</button>
+    </form>
+
+    <form id="view-employees-form">
+        <h2>View Employees</h2>
+        <button type="button" onclick="viewEmployees()">View Employees</button>
+
+        <h3>Employee List:</h3>
+        <table id="employees-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </form>
+    <div id="logoutButton" style="display: block;">
+    <button onclick="logout()">Logout</button>
+</div>   
+    <script>
+        let tasks = [];
+        let employees = [];
+
+        function addTask() {
+            const description = document.getElementById("task-description").value;
+            const dueDate = document.getElementById("task-due-date").value;
+            const priority = document.getElementById("task-priority").value;
+            const assignedTo = document.getElementById("task-assigned-to").value;
+
+
+            if (description && dueDate && priority && assignedTo) {
+                tasks.push({ description, dueDate, priority, assignedTo, status: "pending" });
+                alert("Task added.");
+                document.getElementById("add-task-form").reset();
+                populateEmployeeSelect(); 
+            } else {
+                alert("Please fill in all task details.");
+            }
+        }
+
+        function viewTasks() {
+            const tableBody = document.querySelector("#tasks-table tbody");
+            tableBody.innerHTML = "";
+            tasks.forEach((task, index) => {
+                const row = tableBody.insertRow();
+                const descriptionCell = row.insertCell();
+                const dueDateCell = row.insertCell();
+                const priorityCell = row.insertCell();
+                const assignedToCell = row.insertCell();
+                const statusCell = row.insertCell();
+                const actionsCell = row.insertCell();
+
+                descriptionCell.textContent = task.description;
+                dueDateCell.textContent = task.dueDate;
+                priorityCell.textContent = task.priority;
+                assignedToCell.textContent = task.assignedTo;
+                statusCell.textContent = task.status;
+
+                const completeButton = document.createElement("button");
+                completeButton.textContent = "Complete";
+                completeButton.onclick = () => completeTask(index);
+                actionsCell.appendChild(completeButton);
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.onclick = () => deleteTask(index);
+                actionsCell.appendChild(deleteButton);
+
+            });
+        }
+
+        function completeTask(index) {
+            tasks[index].status = "completed";
+            viewTasks(); 
+        }
+
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            viewTasks();
+        }
+
+        function addEmployee() {
+            const name = document.getElementById("employee-name").value;
+            const role = document.getElementById("employee-role").value;
+
+            if (name && role) {
+                employees.push({ name, role });
+                alert(`${name} added as ${role}.`);
+                document.getElementById("add-employee-form").reset();
+                populateEmployeeSelect();
+            } else {
+                alert("Please enter employee name and role.");
+            }
+        }
+        function viewEmployees() {
+            const tableBody = document.querySelector("#employees-table tbody");
+            tableBody.innerHTML = ""; 
+            employees.forEach((employee, index) => {
+                const row = tableBody.insertRow();
+                const nameCell = row.insertCell();
+                const roleCell = row.insertCell();
+                const actionsCell = row.insertCell();
+
+                nameCell.textContent = employee.name;
+                roleCell.textContent = employee.role;
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.onclick = () => deleteEmployee(index);
+                actionsCell.appendChild(deleteButton);
+            });
+        }
+
+        function deleteEmployee(index) {
+            employees.splice(index, 1);
+            viewEmployees(); 
+            populateEmployeeSelect();
+        }
+
+        function populateEmployeeSelect() {
+          const select = document.getElementById("task-assigned-to");
+          select.innerHTML = ""; 
+          employees.forEach(employee => {
+            const option = document.createElement("option");
+            option.value = employee.name;
+            option.text = employee.name;
+            select.appendChild(option);
+          });
+          if (employees.length === 0) {
+            const option = document.createElement("option");
+            option.text = "No Employees Added";
+            select.appendChild(option);
+          }
+
+        }
+        populateEmployeeSelect();
+        function logout() {
+        const isConfirmed = confirm("Are you sure you want to log out?");
+        if (isConfirmed) {
+                window.location.href = "cafe 11.html";
+            
+        } else { window.location.href = "cash.html";}
+}
+    </script>
+
+</body>
+</html>

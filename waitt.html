@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Ordering & Payment</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+        form, #order-summary, #payment-section {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+       
+        #logoutButton{
+         margin-left: 500px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>Restaurant Ordering & Payment</h1>
+
+    <form id="order-table-form">
+        <h2>Order Table</h2>
+        <label for="table-number">Table Number:</label>
+        <input type="number" id="table-number" name="table-number" min="1" required>
+
+        <label for="customer-name">Customer Name:</label>
+        <input type="text" id="customer-name" name="customer-name" required>
+
+        <button type="button" onclick="orderTable()">Order Table</button>
+    </form>
+
+    <form id="place-order-form">
+        <h2>Place Order</h2>
+        <label for="order-item">Order Item:</label>
+        <select id="order-item" name="order-item">
+        </select>
+
+        <label for="order-quantity">Quantity:</label>
+        <input type="number" id="order-quantity" name="order-quantity" min="1" required>
+
+        <button type="button" onclick="addItemToOrder()">Add to Order</button>
+
+        <h3>Order Summary:</h3>
+        <table id="order-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <button type="button" onclick="placeOrder()">Place Order</button>
+    </form>
+    
+    <div id="payment-section">
+        <h2>Process Payment</h2>
+        <p id="payment-table-info">Table: - , Customer: -</p> <p id="payment-total">Total: $0.00</p>
+        <label for="payment-amount">Payment Amount:</label>
+        <input type="number" id="payment-amount" name="payment-amount" min="0" step="0.01" required>
+        <button type="button" onclick="processPayment()">Process Payment</button>
+        <p id="payment-message"></p>
+    </div>
+   
+    <div id="logoutButton" style="display: block;">
+    <button onclick="logout()">Logout</button>
+   </div>
+    <script>
+        let menu = [];
+        let orderItems = [];
+        let currentTable = null;
+
+        
+        menu = [
+            { name: "Burger", price: 10 },
+            { name: "Pizza", price: 15 },
+            { name: "Salad", price: 8 },
+            { name: "Pasta", price: 12 }
+        ];
+
+        window.onload = () => {
+            const orderItemSelect = document.getElementById("order-item");
+            menu.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.name;
+                option.text = item.name;
+                orderItemSelect.appendChild(option);
+            });
+        };
+
+        function orderTable() {
+            const tableNumber = document.getElementById("table-number").value;
+            const customerName = document.getElementById("customer-name").value;
+
+            if (tableNumber && customerName) {
+                currentTable = { number: tableNumber, customer: customerName };
+                document.getElementById("payment-table-info").textContent = `Table: ${tableNumber}, Customer: ${customerName}`;
+                alert(`Table ${tableNumber} ordered for ${customerName}.`);
+                document.getElementById("order-table-form").reset();
+            } else {
+                alert("Please enter table number and customer name.");
+            }
+        }
+
+        function addItemToOrder() {
+            const orderItem = document.getElementById("order-item").value;
+            const quantity = parseInt(document.getElementById("order-quantity").value);
+
+            if (orderItem && !isNaN(quantity)) {
+                const menuItem = menu.find(item => item.name === orderItem);
+                orderItems.push({ item: orderItem, quantity, price: menuItem.price });
+                updateOrderSummary();
+                document.getElementById("place-order-form").reset();
+            } else {
+                alert("Please select an order item and enter quantity.");
+            }
+        }
+
+        function updateOrderSummary() {
+            const tableBody = document.querySelector("#order-table tbody");
+            tableBody.innerHTML = "";
+
+            orderItems.forEach(item => {
+                const row = tableBody.insertRow();
+                const itemCell = row.insertCell();
+                const quantityCell = row.insertCell();
+                const priceCell = row.insertCell();
+                const subtotalCell = row.insertCell();
+
+                itemCell.textContent = item.item;
+                quantityCell.textContent = item.quantity;
+                priceCell.textContent = item.price.toFixed(2);
+                subtotalCell.textContent = (item.quantity * item.price).toFixed(2);
+            });
+        }
+
+        function placeOrder() {
+            if (!currentTable) {
+                alert("Please order a table first.");
+                return;
+            }
+
+            if (orderItems.length === 0) {
+                alert("No items in the order.");
+                return;
+            }
+
+            const total = orderItems.reduce((sum, item) => sum + item.quantity * item.price, 0);
+            document.getElementById("payment-total").textContent = `Total: $${total.toFixed(2)}`;
+            alert("Order placed!");
+        }
+
+        function processPayment() {
+            const paymentAmount = parseFloat(document.getElementById("payment-amount").value);
+            const totalAmount = parseFloat(document.getElementById("payment-total").textContent.replace("Total: $", ""));
+
+            if (isNaN(paymentAmount)) {
+                alert("Please enter a valid payment amount.");
+                return;
+            }
+
+            if (paymentAmount < totalAmount) {
+                alert("Payment amount is less than the total bill amount.");
+                return;
+            }
+
+            const change = paymentAmount - totalAmount;
+            const message = change > 0 ? `Payment received. Change: $${change.toFixed(2)}` : "Payment received.";
+            document.getElementById("payment-message").textContent = message;
+            orderItems = [];
+            updateOrderSummary();
+            currentTable = null;
+            document.getElementById("payment-table-info").textContent = "Table: -, Customer: -";
+            document.getElementById("payment-total").textContent = "Total: $0.00";
+            document.getElementById("payment-section").reset();
+           
+
+        }
+
+        function logout() {
+        
+        const isConfirmed = confirm("Are you sure you want to log out?");
+        
+        if (isConfirmed) {
+                window.location.href = "cafe 11.html";
+            
+        } else { window.location.href = "cash.html";}
+}
+    </script>
+
+</body>
+</html>

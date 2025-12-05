@@ -1,0 +1,109 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    
+}
+
+.platform button:hover, .back ground button:hover {
+    background-color: #30b15b;
+}
+.container {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(185, 164, 164, 0.1);
+    text-align: center;
+    width: 300px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.roles button, .options button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background-color: lch(53.53% 92.92 29.44);
+    color: #ffffff;
+}
+
+.roles button:hover, .options button:hover {
+    background-color: #00b33c;
+}
+
+.form-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 300px;
+}
+
+.form-container h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-container button:hover {
+    background-color: #389b2f;
+}
+
+.form-container p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.form-container a {
+    color: #00ffaa;
+    text-decoration: none;
+}
+
+.form-container a:hover {
+    text-decoration: underline;
+}
+#wel{
+    background-image: url("https://images.ctfassets.net/9q9nf0ar8wu3/1uXQFNVyQysJ6WNiZy5fnv/35e2fac5d2268ea33c2b9d6aaa42e462/090324_glen-mills-cafe-thumbnail.jpg?w=1304&q=80&fm=jpg&fl=progressive");
+    background-position: center; 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+}
+

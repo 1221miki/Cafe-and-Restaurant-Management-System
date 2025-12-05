@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration Form</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    h2 {
+      text-align: center;
+      color: #555;
+      margin-bottom: 25px;
+      font-size: 18px;
+      font-weight: normal;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #444;
+      font-weight: 500;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .radio-item input[type="radio"] {
+      width: auto;
+      margin: 0;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 25px;
+    }
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .submit-btn {
+      background: #667eea;
+      color: white;
+    }
+    .submit-btn:hover {
+      background: #5a6fd8;
+    }
+    .reset-btn {
+      background: #f8f9fa;
+      color: #555;
+      border: 1px solid #ddd;
+    }
+    .reset-btn:hover {
+      background: #e9ecef;
+    }
+    .required::after {
+      content: " *";
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>University Registration</h1>
+    <h2>Student Enrollment Form</h2>
+
+    <form action="#" method="POST" novalidate>
+      
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="fullname" class="required">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required />
+      </div>
+
+      <!-- Student ID -->
+      <div class="form-group">
+        <label for="studentid" class="required">Student ID</label>
+        <input type="text" id="studentid" name="studentid" placeholder="e.g., DBU-2025-001" required />
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email" class="required">Email</label>
+        <input type="email" id="email" name="email" placeholder="student@university.edu.et" required />
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="phone" class="required">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+251 9xx xxx xxx" required />
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="form-group">
+        <label for="dob" class="required">Date of Birth</label>
+        <input type="date" id="dob" name="dob" required />
+      </div>
+
+      <!-- Gender (
